@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Honest reviews, comparisons and buying guides for AI tools, web hosting, WordPress, SEO and SaaS products — researched and written by web developer Imam Mahdi." />
+<link rel="icon" href="data:," />
+<title>Mahdi Picks — Honest Tech Reviews, Comparisons &amp; Buying Guides</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#fbfaf7; --surface:#ffffff; --surface-2:#f3f1ea; --ink:#17323b; --ink-soft:#48626c;
+    --line:#e3ded2; --teal:#0b5563; --teal-deep:#083f49; --teal-soft:#e2efee;
+    --amber:#e8a33d; --amber-deep:#b97a1d; --amber-soft:#fdf0da;
+    --good:#1e7d4f; --bad:#b3402e;
+    --shadow:0 10px 30px rgba(8,63,73,.10);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c1a1e; --surface:#12262c; --surface-2:#0f2127; --ink:#e9f1ef; --ink-soft:#a7bfc2;
+      --line:#23404a; --teal:#3fa7b8; --teal-deep:#9fd8e0; --teal-soft:#16333b;
+      --amber:#eda93f; --amber-deep:#f2bc63; --amber-soft:#2c2413;
+      --good:#4cc084; --bad:#e07a63;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;font-size:16px;line-height:1.6}
+  h1,h2,h3,h4{font-family:"Outfit",sans-serif;line-height:1.15;margin:0;color:var(--ink)}
+  p{margin:0}
+  a{color:var(--teal)}
+  img{max-width:100%;display:block}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),textarea{font:inherit}
+  button,.btn{min-height:44px}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+
+  /* ---------- Header / nav ---------- */
+  header.site{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:10px;padding:10px 0;flex-wrap:wrap}
+  .brand{font-family:"Outfit",sans-serif;font-weight:800;font-size:1.3rem;color:var(--ink);text-decoration:none;margin-right:auto;letter-spacing:-.01em}
+  .brand em{font-style:normal;color:var(--amber-deep)}
+  .brand small{display:block;font-family:"Public Sans",sans-serif;font-weight:500;font-size:.68rem;color:var(--ink-soft);letter-spacing:.04em}
+  nav.main{display:flex;gap:2px;flex-wrap:wrap}
+  nav.main button{background:none;border:0;color:var(--ink-soft);font-weight:600;padding:10px 13px;border-radius:9px;cursor:pointer;min-height:44px}
+  nav.main button:hover{color:var(--ink);background:var(--surface-2)}
+  nav.main button.active{color:var(--teal-deep);background:var(--teal-soft)}
+  @media (prefers-color-scheme: dark){ nav.main button.active{color:var(--teal)} }
+
+  /* ---------- Generic ---------- */
+  .view{display:none}
+  .view.on{display:block}
+  section.block{padding:52px 0 8px}
+  .sec-head{max-width:680px;margin-bottom:26px}
+  .sec-head h2{font-size:clamp(1.55rem,3.4vw,2.1rem);font-weight:700;margin-bottom:8px}
+  .sec-head p{color:var(--ink-soft)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:11px 20px;font-weight:700;text-decoration:none;cursor:pointer;border:1px solid transparent}
+  .btn-primary{background:var(--teal);color:#fff}
+  .btn-primary:hover{background:var(--teal-deep)}
+  @media (prefers-color-scheme: dark){ .btn-primary{color:#06222a} .btn-primary:hover{background:var(--teal)} }
+  .btn-amber{background:var(--amber);color:#3a2703}
+  .btn-amber:hover{background:var(--amber-deep);color:#fff}
+  .btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--teal)}
+  .btn-sm{min-height:40px;padding:8px 14px;font-size:.9rem}
+  .chip{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--teal-soft);color:var(--teal-deep)}
+  @media (prefers-color-scheme: dark){ .chip{color:var(--teal)} }
+  .chip.amber{background:var(--amber-soft);color:var(--amber-deep)}
+  .disclosure-strip{background:var(--amber-soft);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;font-size:.9rem;color:var(--ink)}
+  .disclosure-strip button{background:none;border:0;color:var(--amber-deep);font-weight:700;cursor:pointer;text-decoration:underline;padding:6px 2px;min-height:36px}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:44px 0 10px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+  .hero h1{font-size:clamp(2rem,5vw,3.1rem);font-weight:800;letter-spacing:-.02em;margin:14px 0 14px}
+  .hero h1 .hl{color:var(--teal);box-shadow:inset 0 -0.42em 0 var(--amber-soft)}
+  .hero .lede{font-size:1.08rem;color:var(--ink-soft);max-width:52ch;margin-bottom:24px}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+  .hero-points{display:flex;gap:18px;flex-wrap:wrap;font-size:.88rem;color:var(--ink-soft);font-weight:600}
+  .hero-points span::before{content:"✓ ";color:var(--good);font-weight:800}
+  .hero-img{border-radius:20px;box-shadow:var(--shadow);border:1px solid var(--line)}
+  @media (max-width:820px){ .hero-grid{grid-template-columns:1fr} }
+
+  /* ---------- Cards ---------- */
+  .grid{display:grid;gap:20px}
+  .grid.c3{grid-template-columns:repeat(3,1fr)}
+  .grid.c2{grid-template-columns:repeat(2,1fr)}
+  @media (max-width:920px){ .grid.c3{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:600px){ .grid.c3,.grid.c2{grid-template-columns:1fr} }
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:10px}
+  .card h3{font-size:1.18rem;font-weight:700}
+  .card p{color:var(--ink-soft);font-size:.95rem}
+  .card .foot{margin-top:auto;padding-top:8px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .mono{width:52px;height:52px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-family:"Outfit",sans-serif;font-weight:800;font-size:1.05rem;color:#fff;background:var(--teal);flex:none}
+  .mono.amber{background:var(--amber);color:#3a2703}
+  .mono.deep{background:var(--teal-deep);color:#fff}
+  @media (prefers-color-scheme: dark){ .mono.deep{background:var(--teal);color:#06222a} }
+  .card-top{display:flex;gap:14px;align-items:flex-start}
+  .card-top .meta{flex:1;min-width:0}
+  .stars{color:var(--amber-deep);font-size:.95rem;letter-spacing:2px;white-space:nowrap}
+  .score{font-weight:700;color:var(--ink)}
+  .badge-best{align-self:flex-start;background:var(--amber);color:#3a2703;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+  .price-note{font-size:.88rem;font-weight:600;color:var(--ink)}
+  .cat-card{cursor:pointer;text-align:left;width:100%}
+  .cat-card:hover{border-color:var(--teal)}
+  .cat-card .count{font-size:.85rem;color:var(--ink-soft);font-weight:600}
+
+  /* ---------- Filters ---------- */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .filters button{background:var(--surface);border:1px solid var(--line);color:var(--ink-soft);border-radius:999px;padding:9px 16px;font-weight:600;cursor:pointer;min-height:44px}
+  .filters button.active{background:var(--teal);border-color:var(--teal);color:#fff}
+  @media (prefers-color-scheme: dark){ .filters button.active{color:#06222a} }
+  .searchbar{margin-bottom:22px}
+  .searchbar input{width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink);min-height:48px}
+  .empty{background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);padding:28px;text-align:center;color:var(--ink-soft)}
+
+  /* ---------- Comparison ---------- */
+  .cmp-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+  table.cmp{border-collapse:collapse;width:100%;min-width:640px}
+  table.cmp th,table.cmp td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;font-size:.95rem}
+  table.cmp thead th{background:var(--surface-2);font-family:"Outfit",sans-serif;font-size:1.02rem}
+  table.cmp tbody th{font-weight:600;color:var(--ink-soft);width:170px;background:var(--surface)}
+  table.cmp tr:last-child th,table.cmp tr:last-child td{border-bottom:0}
+  .win{font-weight:700;color:var(--good)}
+  .verdict{background:var(--teal-soft);border-radius:var(--radius);padding:18px 20px;margin-top:16px}
+  .verdict h4{margin-bottom:6px}
+  .cmp-block{margin-bottom:44px}
+  .cmp-block>h3{font-size:1.35rem;margin-bottom:6px}
+  .cmp-block>.sub{color:var(--ink-soft);margin-bottom:16px}
+
+  /* ---------- Article / guide body ---------- */
+  .prose{max-width:760px}
+  .prose h3{font-size:1.3rem;margin:26px 0 8px}
+  .prose p{margin-bottom:14px;color:var(--ink)}
+  .prose p.soft{color:var(--ink-soft)}
+  .prose ul{margin:0 0 14px;padding-left:22px}
+  .prose li{margin-bottom:6px}
+  .steps{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+  .steps li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;display:flex;gap:16px}
+  .steps .n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;font-family:"Outfit",sans-serif;font-weight:800;display:flex;align-items:center;justify-content:center}
+  @media (prefers-color-scheme: dark){ .steps .n{color:#06222a} }
+  .steps h4{margin-bottom:4px}
+  .steps p{color:var(--ink-soft);font-size:.95rem}
+  .backlink{background:none;border:0;color:var(--teal);font-weight:700;cursor:pointer;padding:10px 0;min-height:44px}
+  .article-img{border-radius:16px;border:1px solid var(--line);margin:20px 0;box-shadow:var(--shadow)}
+  .meta-line{color:var(--ink-soft);font-size:.88rem;font-weight:600}
+
+  /* ---------- Product detail ---------- */
+  .pd-head{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;margin-bottom:8px}
+  .pd-head .mono{width:72px;height:72px;font-size:1.5rem;border-radius:18px}
+  .pc-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:20px 0}
+  @media (max-width:640px){ .pc-cols{grid-template-columns:1fr} }
+  .pc-box{border-radius:var(--radius);padding:20px;border:1px solid var(--line);background:var(--surface)}
+  .pc-box.good h4{color:var(--good)} .pc-box.bad h4{color:var(--bad)}
+  .pc-box ul{margin:10px 0 0;padding-left:20px}
+  .pc-box li{margin-bottom:6px}
+  .cta-band{background:var(--teal-deep);color:#eaf5f3;border-radius:18px;padding:28px;display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin:26px 0}
+  @media (prefers-color-scheme: dark){ .cta-band{background:var(--surface-2);color:var(--ink)} }
+  .cta-band h3{color:inherit}
+  .cta-band p{opacity:.85;font-size:.95rem}
+  .cta-band .sp{flex:1;min-width:220px}
+
+  /* ---------- Forms ---------- */
+  form.contact{display:grid;gap:14px;max-width:640px}
+  form.contact label{font-weight:600;font-size:.92rem;display:grid;gap:6px}
+  form.contact input,form.contact textarea,form.contact select{padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink);width:100%}
+  form.contact textarea{min-height:130px;resize:vertical}
+  .form-note{font-size:.85rem;color:var(--ink-soft)}
+
+  /* ---------- Footer ---------- */
+  footer.site{margin-top:70px;border-top:1px solid var(--line);background:var(--surface-2)}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;padding:40px 0 10px}
+  @media (max-width:700px){ .foot-grid{grid-template-columns:1fr} }
+  footer.site h4{margin-bottom:10px;font-size:1rem}
+  footer.site p,footer.site li{color:var(--ink-soft);font-size:.92rem}
+  footer.site ul{list-style:none;margin:0;padding:0}
+  footer.site li{margin-bottom:4px}
+  footer.site button{background:none;border:0;color:var(--ink-soft);cursor:pointer;padding:6px 0;min-height:36px;font-size:.92rem;text-align:left}
+  footer.site button:hover,footer.site a:hover{color:var(--teal)}
+  footer.site a{color:var(--ink-soft);text-decoration:none;display:inline-block;padding:6px 0;min-height:36px}
+  .foot-base{border-top:1px solid var(--line);padding:16px 0 26px;font-size:.85rem;color:var(--ink-soft);display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
+  .how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media (max-width:820px){ .how-grid{grid-template-columns:1fr} }
+  .how-grid .num{font-family:"Outfit",sans-serif;font-weight:800;font-size:1.9rem;color:var(--amber-deep)}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#" data-nav="home">Mahdi<em>Picks</em><small>HONEST TECH REVIEWS &amp; GUIDES</small></a>
+    <nav class="main" aria-label="Main">
+      <button data-nav="home" class="active">Home</button>
+      <button data-nav="reviews">Reviews</button>
+      <button data-nav="compare">Comparisons</button>
+      <button data-nav="guides">Buying Guides</button>
+      <button data-nav="blog">Blog</button>
+      <button data-nav="contact">Contact</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= HOME ================= -->
+  <div class="view on" id="view-home">
+    <div class="hero">
+      <div class="hero-grid">
+        <div>
+          <span class="chip amber">Researched by a working web developer</span>
+          <h1>The right tools for your website, <span class="hl">without the hype.</span></h1>
+          <p class="lede">I build websites for a living, so I research tools the way I'd choose them for a real project — hosting, AI tools, WordPress plugins, SEO and email software — and write plain, honest reviews with real pros, cons and prices.</p>
+          <div class="hero-cta">
+            <button class="btn btn-primary" data-nav="reviews">Browse product reviews</button>
+            <button class="btn btn-ghost" data-nav="compare">See comparisons</button>
+          </div>
+          <div class="hero-points"><span>No paid placements</span><span>Real pros &amp; cons</span><span>No fake reviews, ever</span></div>
+        </div>
+        <img class="hero-img" src="assets/hero.webp" alt="Illustration of a laptop comparing products with star ratings and charts on a desk" />
+      </div>
+    </div>
+
+    <div class="disclosure-strip" role="note">
+      <strong>Full transparency:</strong> some links on this site are affiliate links. If you buy through them, I may earn a commission at no extra cost to you — it never changes a score. <button data-nav="disclosure">Read the affiliate disclosure</button>
+    </div>
+
+    <section class="block">
+      <div class="sec-head">
+        <h2>Best products right now</h2>
+        <p>Our editorial top picks across every category, updated as products and pricing change.</p>
+      </div>
+      <div class="grid c2" id="best-grid"></div>
+    </section>
+
+    <section class="block">
+      <div class="sec-head">
+        <h2>Browse by category</h2>
+        <p>Every review is grouped by the job the tool does, so you can compare like with like.</p>
+      </div>
+      <div class="grid c3" id="cat-grid"></div>
+    </section>
+
+    <section class="block">
+      <div class="hero-grid">
+        <img class="hero-img" src="assets/hosting.webp" alt="Illustration of web hosting servers connected to a globe with a security shield" />
+        <div>
+          <span class="chip">Start here</span>
+          <h2 style="font-size:1.8rem;margin:12px 0 10px">Building your first website?</h2>
+          <p style="color:var(--ink-soft);margin-bottom:18px">Hosting is the decision everything else sits on. My step-by-step guide walks you through choosing a host, a domain and WordPress — in the right order, on a small budget.</p>
+          <button class="btn btn-primary" data-guide="guide-hosting">Read the hosting buying guide</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="sec-head">
+        <h2>Latest reviews</h2>
+        <p>Full write-ups — what each tool does well, where it falls short, and who should actually pay for it.</p>
+      </div>
+      <div class="grid c3" id="latest-grid"></div>
+      <p style="margin-top:22px"><button class="btn btn-ghost" data-nav="reviews">See all reviews →</button></p>
+    </section>
+
+    <section class="block">
+      <div class="sec-head">
+        <h2>How I review</h2>
+        <p>Simple rules, applied to every product on this site.</p>
+      </div>
+      <div class="how-grid">
+        <div class="card"><div class="num">01</div><h3>Researched like a buyer</h3><p>Every product is researched from its official documentation, pricing pages and genuine user feedback — the same checks I run before spending my own money on a tool for a project.</p></div>
+        <div class="card"><div class="num">02</div><h3>Scores are never for sale</h3><p>Brands can't pay for a better rating. If a tool has a weak free plan, a confusing dashboard or a pricey renewal, you'll read about it here.</p></div>
+        <div class="card"><div class="num">03</div><h3>Prices come from the source</h3><p>Pricing notes summarise each product's official pricing page. Prices change — the official site is always the final word.</p></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="hero-grid">
+        <div>
+          <span class="chip">From the blog</span>
+          <h2 style="font-size:1.8rem;margin:12px 0 10px">Guides that save you money</h2>
+          <p style="color:var(--ink-soft);margin-bottom:18px">Practical, search-friendly articles on choosing tools, starting a site and growing traffic — written for beginners, useful for everyone.</p>
+          <button class="btn btn-primary" data-nav="blog">Read the blog</button>
+        </div>
+        <img class="hero-img" src="assets/ai-tools.webp" alt="Illustration of a laptop surrounded by AI, email, image and analytics app windows" />
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= REVIEWS ================= -->
+  <div class="view" id="view-reviews">
+    <section class="block" style="padding-top:36px">
+      <div class="sec-head">
+        <h2>Product reviews</h2>
+        <p>Honest reviews of AI tools, hosting, WordPress, SEO, email and SaaS products — researched from official product details, documentation and real user feedback. Filter by category or search by name.</p>
+      </div>
+      <div class="filters" id="cat-filters" role="group" aria-label="Filter reviews by category"></div>
+      <div class="searchbar"><input type="search" id="review-search" placeholder="Search products… e.g. hosting, email, SEO" aria-label="Search products" /></div>
+      <div class="grid c3" id="reviews-grid"></div>
+      <div class="empty" id="reviews-empty" style="display:none">No products match that search yet. Try a different keyword or category.</div>
+    </section>
+  </div>
+
+  <!-- ================= COMPARE ================= -->
+  <div class="view" id="view-compare">
+    <section class="block" style="padding-top:36px">
+      <div class="sec-head">
+        <h2>Product comparisons</h2>
+        <p>Head-to-head breakdowns of the tools people actually choose between — feature by feature, with a clear verdict for different budgets and skill levels.</p>
+      </div>
+      <div id="compare-list"></div>
+    </section>
+  </div>
+
+  <!-- ================= GUIDES ================= -->
+  <div class="view" id="view-guides">
+    <section class="block" style="padding-top:36px">
+      <div class="sec-head">
+        <h2>Buying guides</h2>
+        <p>Step-by-step guides that explain what matters, what doesn't, and how to spend as little as possible while getting a tool that lasts.</p>
+      </div>
+      <div class="grid c3" id="guides-grid"></div>
+    </section>
+  </div>
+
+  <!-- ================= GUIDE DETAIL ================= -->
+  <div class="view" id="view-guide">
+    <section class="block" style="padding-top:30px">
+      <button class="backlink" data-nav="guides">← All buying guides</button>
+      <div id="guide-body"></div>
+    </section>
+  </div>
+
+  <!-- ================= BLOG ================= -->
+  <div class="view" id="view-blog">
+    <section class="block" style="padding-top:36px">
+      <div class="sec-head">
+        <h2>Blog</h2>
+        <p>Practical articles on tools, websites and growing an online business — written to rank on Google and, more importantly, to be worth reading.</p>
+      </div>
+      <div class="grid c3" id="blog-grid"></div>
+    </section>
+  </div>
+
+  <!-- ================= ARTICLE ================= -->
+  <div class="view" id="view-article">
+    <section class="block" style="padding-top:30px">
+      <button class="backlink" data-nav="blog">← All articles</button>
+      <div id="article-body"></div>
+    </section>
+  </div>
+
+  <!-- ================= PRODUCT DETAIL ================= -->
+  <div class="view" id="view-product">
+    <section class="block" style="padding-top:30px">
+      <button class="backlink" data-nav="reviews">← All reviews</button>
+      <div id="product-body"></div>
+    </section>
+  </div>
+
+  <!-- ================= CONTACT ================= -->
+  <div class="view" id="view-contact">
+    <section class="block" style="padding-top:36px">
+      <div class="sec-head">
+        <h2>Contact</h2>
+        <p>Questions about a review, a tool you'd like me to test, or a business enquiry? Send a message — I read everything myself and usually reply within 2 business days.</p>
+      </div>
+      <div class="grid c2" style="align-items:start">
+        <form class="contact" id="contact-form">
+          <label>Your name<input required name="name" autocomplete="name" placeholder="e.g. Alex Rahman" /></label>
+          <label>Your email<input required type="email" name="email" autocomplete="email" placeholder="you@example.com" /></label>
+          <label>Topic
+            <select name="topic">
+              <option>Question about a review</option>
+              <option>Suggest a product to review</option>
+              <option>Report an error or outdated price</option>
+              <option>Business / partnership</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>Message<textarea required name="message" placeholder="Write your message…"></textarea></label>
+          <div><button class="btn btn-primary" type="submit">Send via email</button></div>
+          <p class="form-note">This opens your email app with the message addressed to me — nothing is stored on this website.</p>
+        </form>
+        <div class="card">
+          <h3>Other ways to reach me</h3>
+          <p><strong>Email:</strong> <a href="mailto:imam.mahdidev0@gmail.com">imam.mahdidev0@gmail.com</a></p>
+          <p><strong>Web development:</strong> I'm a full-stack web developer (WordPress, React / Next.js). See my work at <a href="https://imam-mahdi.vercel.app/" target="_blank" rel="noopener">imam-mahdi.vercel.app</a>.</p>
+          <p><strong>Corrections:</strong> spotted an outdated price or a mistake in a review? Please tell me — accuracy is the whole point of this site.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= DISCLOSURE ================= -->
+  <div class="view" id="view-disclosure">
+    <section class="block" style="padding-top:36px">
+      <div class="sec-head"><h2>Affiliate disclosure</h2></div>
+      <div class="prose">
+        <p><strong>Last updated: December 2026.</strong></p>
+        <p>MahdiPicks is reader-supported. Some links on this website are affiliate links, which means that if you click a link and buy a product or sign up for a service, I may earn a commission from the company — <strong>at no additional cost to you</strong>. In many cases the price is exactly the same as buying directly, and occasionally a link includes a discount I have negotiated or that the company offers to readers.</p>
+        <h3>How this affects my reviews</h3>
+        <p>It doesn't change the scores. Commissions never buy a better rating, a higher placement, or a softer verdict. Several products reviewed on this site pay no commission at all, and some high-commission products receive poor scores because they earned them. If I wouldn't recommend a tool to a client or a friend, I won't recommend it here.</p>
+        <h3>How the site makes money</h3>
+        <ul>
+          <li>Affiliate commissions from hosting, software and SaaS companies whose products are linked from reviews, comparisons and guides.</li>
+          <li>That is currently the site's only income source — there are no paid placements, sponsored reviews or display ads.</li>
+        </ul>
+        <h3>Prices and accuracy</h3>
+        <p>Prices, plans and features mentioned in reviews are taken from each company's official website at the time of writing and are re-checked periodically. Companies change pricing without notice, so always confirm the final price on the official site before buying. Ratings are editorial scores based on research into each product's features, pricing, documentation and user feedback, judged from a web developer's perspective; your experience may differ.</p>
+        <h3>Programs I participate in</h3>
+        <p>This site participates in affiliate programs operated directly by the companies reviewed and through networks such as PartnerStack, Impact and others. Participation in a program is always disclosed by the presence of affiliate links on the relevant pages.</p>
+        <h3>Questions</h3>
+        <p>If anything about how this site earns money is unclear, ask me directly through the <button class="backlink" data-nav="contact" style="padding:0;min-height:0;display:inline">contact page</button>. Transparency is what makes honest reviews possible.</p>
+        <p class="soft">— Imam Mahdi, MahdiPicks</p>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>MahdiPicks</h4>
+        <p>Honest reviews, comparisons and buying guides for the tools that run modern websites — written by Imam Mahdi, a full-stack web developer based in Bangladesh, for readers everywhere.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><button data-nav="reviews">Product reviews</button></li>
+          <li><button data-nav="compare">Comparisons</button></li>
+          <li><button data-nav="guides">Buying guides</button></li>
+          <li><button data-nav="blog">Blog</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><button data-nav="contact">Contact</button></li>
+          <li><button data-nav="disclosure">Affiliate disclosure</button></li>
+          <li><a href="https://imam-mahdi.vercel.app/" target="_blank" rel="noopener">My developer portfolio</a></li>
+          <li><a href="mailto:imam.mahdidev0@gmail.com">imam.mahdidev0@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© <span id="year"></span> MahdiPicks · Imam Mahdi. Some links are affiliate links — <button data-nav="disclosure" style="background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;padding:0;min-height:0">how that works</button>.</span>
+      <span>Prices change; always check the official product site.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+var PRODUCTS = [
+  { id:"hostinger", name:"Hostinger", initials:"Ho", tone:"", cat:"Web Hosting", rating:4.8, best:true,
+    tagline:"Fast, beginner-friendly hosting with a custom panel that makes WordPress painless.",
+    bestFor:"Beginners & small business sites", priceNote:"Intro plans commonly start under $3/mo on long terms — renewals are higher, so check the full term price.",
+    url:"https://www.hostinger.com",
+    pros:["Excellent speed for the price (LiteSpeed servers + free CDN)","hPanel is far easier than cPanel for beginners","Free domain, SSL and email on most plans"],
+    cons:["Lowest prices need a long (up to 48-month) commitment","Renewal prices jump noticeably","No phone support — live chat only"],
+    features:["Managed WordPress with auto-updates","Free SSL, domain (1 yr) and CDN","Weekly/daily backups by plan","Data centres in US, Europe, Asia & more"],
+    verdict:"The host I recommend first to anyone starting out. It is cheap without feeling cheap: fast servers, a clean panel and WordPress tooling that just works. Just go in knowing the renewal price, not the headline price, is the real one." },
+  { id:"namecheap", name:"Namecheap", initials:"Nc", tone:"amber", cat:"Web Hosting", rating:4.6, best:false,
+    tagline:"The domain registrar I trust — fair prices, free WHOIS privacy, honest renewals.",
+    bestFor:"Domains & budget shared hosting", priceNote:".com domains typically land around $10–14/yr with free privacy protection included; hosting from a few dollars a month.",
+    url:"https://www.namecheap.com",
+    pros:["Free WHOIS privacy forever on domains","Renewal prices are fair and predictable","Clean, no-upsell checkout compared to rivals"],
+    cons:["Shared hosting is slower than Hostinger at similar prices","Support quality can be hit-and-miss at peak times","Dashboard is functional rather than beautiful"],
+    features:["Domains with free privacy & DNS","Shared, WordPress and VPS hosting","Free SSL certificates","Easy domain transfer-in pricing"],
+    verdict:"Buy your domains here even if you host elsewhere. Transparent pricing and free privacy make Namecheap the rare registrar that doesn't try to trick you at checkout." },
+  { id:"kit", name:"Kit (ConvertKit)", initials:"Ki", tone:"deep", cat:"Email Marketing", rating:4.8, best:true,
+    tagline:"Email marketing built for creators — automations and tagging without the enterprise clutter.",
+    bestFor:"Creators, bloggers & newsletters", priceNote:"Free for up to 10,000 subscribers (newsletter plan); paid Creator plans scale with your list size.",
+    url:"https://kit.com",
+    pros:["Generous free plan — up to 10,000 subscribers","Visual automations and tagging are genuinely simple","Landing pages and forms included, no extra tools needed"],
+    cons:["Email designer is basic next to Mailchimp's","Paid pricing climbs as your list grows","Fewer ready-made templates"],
+    features:["Visual automation builder","Tags & segments instead of messy lists","Landing pages, forms & commerce","Creator Network recommendations"],
+    verdict:"If you publish content and want an audience you actually own, Kit is the email tool I'd start with. The free plan is generous enough to reach real traction before paying anything." },
+  { id:"mailchimp", name:"Mailchimp", initials:"Mc", tone:"amber", cat:"Email Marketing", rating:4.3, best:false,
+    tagline:"The famous all-rounder — polished templates and a big app ecosystem, pricier as you grow.",
+    bestFor:"Small businesses wanting templates", priceNote:"Free plan is now very limited (500 contacts); paid plans start low but scale quickly with contacts and sends.",
+    url:"https://mailchimp.com",
+    pros:["Beautiful, easy drag-and-drop email builder","Huge template and integration library","Good analytics and A/B testing on paid plans"],
+    cons:["Free plan has shrunk a lot in recent years","You pay for unsubscribed/archived contacts on some plans","Automations feel bolted-on next to Kit"],
+    features:["Drag-and-drop campaign builder","Landing pages & basic websites","Social posting & ad tools","300+ integrations"],
+    verdict:"Still a solid, polished choice for small businesses that want pretty emails fast — but creators building an audience will usually get more from Kit's free plan and tagging model." },
+  { id:"semrush", name:"Semrush", initials:"Se", tone:"", cat:"SEO Tools", rating:4.7, best:true,
+    tagline:"The SEO workhorse: keyword research, site audits and competitor analysis in one suite.",
+    bestFor:"Bloggers & marketers serious about Google traffic", priceNote:"Paid plans from about $140/mo; a free account with daily limits is enough to try it.",
+    url:"https://www.semrush.com",
+    pros:["Best-in-class keyword and competitor data","Site audit catches technical SEO issues fast","Content marketing toolkit speeds up writing briefs"],
+    cons:["Expensive for a solo beginner","Interface has a learning curve","Add-ons (local, social) cost extra"],
+    features:["Keyword Magic Tool & gap analysis","Full technical site audits","Backlink analytics","Position tracking by location/device"],
+    verdict:"If organic traffic is your business model, Semrush pays for itself in decisions it helps you avoid getting wrong. Beginners should exhaust the free account first — it's more capable than most expect." },
+  { id:"notion", name:"Notion", initials:"No", tone:"deep", cat:"Productivity SaaS", rating:4.9, best:true,
+    tagline:"Docs, notes, wikis and projects in one flexible workspace that adapts to how you think.",
+    bestFor:"Planning, docs & content systems", priceNote:"Free for individuals; Plus from $10 per user/mo billed yearly. Notion AI is a paid add-on.",
+    url:"https://www.notion.com",
+    pros:["Infinitely flexible — notes, databases, wikis, trackers","Free plan is genuinely useful, not a teaser","Templates for almost any workflow"],
+    cons:["Flexibility can become a time sink of tweaking","Offline mode is still limited","Large workspaces can feel slow"],
+    features:["Pages, databases & linked views","1,000s of community templates","Real-time collaboration","Optional AI writing assistant"],
+    verdict:"A favourite for content planning and notes. Start with one simple template, resist the urge to over-build, and Notion quietly becomes your second brain." },
+  { id:"clickup", name:"ClickUp", initials:"Cu", tone:"amber", cat:"Productivity SaaS", rating:4.5, best:false,
+    tagline:"Tasks, docs, goals and time tracking in one app — powerful, sometimes overwhelming.",
+    bestFor:"Teams managing lots of projects", priceNote:"Free plan for personal use; Unlimited from $7 per user/mo billed yearly.",
+    url:"https://clickup.com",
+    pros:["More project features per dollar than any rival","Highly customisable views (list, board, calendar, Gantt)","Strong free plan for individuals"],
+    cons:["So many options that setup takes real effort","Mobile app lags the desktop experience","Occasional slowness in big workspaces"],
+    features:["Tasks with custom statuses & fields","Docs, whiteboards & goals built in","Automations and integrations","Time tracking included"],
+    verdict:"Pick ClickUp when your projects outgrow a simple to-do list and you need real structure. Pick Notion when you mostly write and organise information. Many people, honestly, need only one of them." },
+  { id:"canva", name:"Canva", initials:"Ca", tone:"", cat:"Design Tools", rating:4.8, best:true,
+    tagline:"Design anything — social posts, posters, thumbnails — with drag-and-drop templates.",
+    bestFor:"Social media & marketing graphics", priceNote:"Free plan is generous; Pro is $15/mo or $120/yr and unlocks the full asset library.",
+    url:"https://www.canva.com",
+    pros:["Templates for every platform and size imaginable","Background remover and brand kit on Pro are superb","Non-designers produce professional results in minutes"],
+    cons:["Free assets are watermarked or limited","Fine typography control is limited vs pro tools","Exports can be large; print colour needs care"],
+    features:["Millions of templates & stock assets","Brand kit & background remover (Pro)","Magic Studio AI editing tools","Team collaboration & scheduling"],
+    verdict:"For affiliate and social content, Canva Pro is the first subscription I'd pay for. The free plan covers basics; Pro's brand kit and background remover save hours every week." },
+  { id:"elementor", name:"Elementor", initials:"El", tone:"deep", cat:"WordPress", rating:4.6, best:false,
+    tagline:"The WordPress page builder that lets you design any page visually — no code needed.",
+    bestFor:"WordPress sites & landing pages", priceNote:"Core plugin is free; Pro (Essential) from $59/yr for one site.",
+    url:"https://elementor.com",
+    pros:["True drag-and-drop editing with instant preview","Theme Builder designs headers, footers & templates (Pro)","Enormous template and add-on ecosystem"],
+    cons:["Can slow a site down if you pile on widgets","Pro pricing is per-site — agencies pay more","Occasional update hiccups need backups first"],
+    features:["100+ widgets & full-site editing","Popup & form builders (Pro)","WooCommerce builder (Pro)","Works with most themes & hosts"],
+    verdict:"Developers hand-code when performance is critical — but for fast, good-looking marketing pages, Elementor Pro is the builder most often recommended, especially for beginners who need to edit pages themselves." },
+  { id:"grammarly", name:"Grammarly", initials:"Gr", tone:"amber", cat:"AI Writing", rating:4.6, best:false,
+    tagline:"AI writing assistant that fixes grammar, clarity and tone everywhere you type.",
+    bestFor:"Writers, students & non-native English speakers", priceNote:"Free plan covers basics; Premium is around $12/mo billed yearly.",
+    url:"https://www.grammarly.com",
+    pros:["Works in browsers, docs, email — almost everywhere","Tone and clarity suggestions go beyond spellcheck","Especially valuable for non-native English speakers"],
+    cons:["Premium price adds up for casual writers","Suggestions can flatten your personal voice if accepted blindly","Full features need an internet connection"],
+    features:["Grammar, spelling & punctuation checks","Tone detector & clarity rewrites","Plagiarism checker (Premium)","Generative AI drafting assistant"],
+    verdict:"A Grammarly pass before publishing is a sensible habit for any article. For anyone writing in English as a second language, Premium is close to essential; native speakers may find the free plan enough." },
+  { id:"fiverr", name:"Fiverr", initials:"Fi", tone:"", cat:"Freelance & Services", rating:4.4, best:false,
+    tagline:"Marketplace to hire freelancers for logos, voiceovers, edits and everything between.",
+    bestFor:"Outsourcing one-off creative tasks", priceNote:"Free to join; services from $5, with most quality gigs in the $30–150 range.",
+    url:"https://www.fiverr.com",
+    pros:["Huge range of services with transparent starting prices","Reviews and portfolios make quality checkable","Escrow payment protects buyers"],
+    cons:["Quality varies wildly — vetting is on you","Cheap gigs often upsell extras","Revisions and delivery times vary by seller"],
+    features:["Thousands of vetted freelancer categories","Fiverr Pro for premium sellers","Logo Maker & business tools","Buyer protection on every order"],
+    verdict:"Fiverr suits tasks outside your own skills — a voiceover here, a logo there. Spend time on reviews and samples, message the seller before ordering, and it's excellent value." }
+];
+
+var CATEGORIES = [
+  { name:"Web Hosting", icon:"Ho", desc:"Fast, affordable hosting and domains — the foundation every website stands on.", img:"assets/hosting.webp" },
+  { name:"Email Marketing", icon:"Em", desc:"Own your audience with newsletters, automations and landing pages that convert." },
+  { name:"SEO Tools", icon:"Se", desc:"Keyword research, audits and rank tracking to win free traffic from Google." },
+  { name:"WordPress", icon:"Wp", desc:"Page builders, themes and plugins to build beautiful sites without code." },
+  { name:"Design Tools", icon:"De", desc:"Create posts, thumbnails and brand graphics in minutes, not hours.", img:"assets/ai-tools.webp" },
+  { name:"AI Writing", icon:"Ai", desc:"Write clearer, faster content with AI assistants that polish every sentence." },
+  { name:"Productivity SaaS", icon:"Sa", desc:"Plan projects, organise notes and run your whole content system in one app." },
+  { name:"Freelance & Services", icon:"Fr", desc:"Hire affordable help for the tasks outside your skill set — safely." }
+];
+
+var COMPARISONS = [
+  { id:"cmp-hosting", title:"Hostinger vs Namecheap: which host should you start with?",
+    sub:"Both are cheap and beginner-friendly — but they're cheap in different ways. Here's the honest split.",
+    cols:["hostinger","namecheap"],
+    rows:[
+      ["Best for","First websites & WordPress","Domains & simple sites"],
+      ["Panel","Custom hPanel — very easy","cPanel — familiar, dated"],
+      ["Speed","LiteSpeed + CDN — faster","Standard stack — adequate"],
+      ["Free domain","Yes, 1 year on most plans","Cheap domains, rarely free"],
+      ["Renewals","Jump up after intro term","Fair and predictable"],
+      ["Support","24/7 live chat","24/7 live chat & tickets"]
+    ],
+    win:[0,0,0,0,1,0],
+    verdictTitle:"My verdict",
+    verdict:"Choose Hostinger if you're launching a WordPress site and want speed and simplicity — it's the better host. Choose Namecheap for your domain names (always), and for hosting only when you want the simplest possible billing. Plenty of people use both: domains at Namecheap, hosting at Hostinger." },
+  { id:"cmp-email", title:"Kit vs Mailchimp: best email tool for creators?",
+    sub:"One was built for creators, the other for small-business marketing. Your publishing style decides this one.",
+    cols:["kit","mailchimp"],
+    rows:[
+      ["Free plan","Up to 10,000 subscribers","500 contacts, limited sends"],
+      ["Organisation","Tags & segments — flexible","Lists/audiences — rigid"],
+      ["Automations","Visual builder, core strength","Available, less intuitive"],
+      ["Email design","Clean, plain-text friendly","Beautiful template builder"],
+      ["Landing pages","Included & simple","Included, more designed"],
+      ["Pricing model","Per subscriber, predictable","Contacts + sends, watch overages"]
+    ],
+    win:[0,0,0,1,0,0],
+    verdictTitle:"My verdict",
+    verdict:"Creators, bloggers and newsletter writers: start with Kit — the free plan alone can carry you to 10,000 subscribers, and tagging keeps a growing list manageable. Small businesses that mainly send polished promotional campaigns will feel at home in Mailchimp. Switching later is possible but annoying, so choose by the kind of emails you'll actually send." },
+  { id:"cmp-pm", title:"Notion vs ClickUp: notes-first or tasks-first?",
+    sub:"They overlap more every year, but their centres of gravity are different — and that decides which one you'll enjoy daily.",
+    cols:["notion","clickup"],
+    rows:[
+      ["Core strength","Docs, notes & knowledge","Tasks & project delivery"],
+      ["Learning curve","Gentle — start in minutes","Steep — many options"],
+      ["Free plan","Excellent for individuals","Strong for personal use"],
+      ["Databases/views","Linked databases, very flexible","List, board, Gantt, calendar"],
+      ["Speed","Fast for docs; big spaces slow","Can lag with heavy projects"],
+      ["Best for","Writers, planners, solo creators","Teams shipping projects"]
+    ],
+    win:[0,1,0,0,0,1],
+    verdictTitle:"My verdict",
+    verdict:"If most of your work starts as writing — articles, plans, notes — Notion feels like home. If most of your work is coordinating tasks with deadlines and people, ClickUp's structure wins. Solo creators should start with Notion; growing teams should evaluate ClickUp. Running both usually means running neither well." }
+];
+
+var GUIDES = [
+  { id:"guide-hosting", title:"How to choose web hosting (without overpaying)", mins:"8 min read", cat:"Web Hosting",
+    intro:"Hosting ads all shout the same words — unlimited, blazing, 99.9%. This guide cuts through them: what actually matters for a new website, what you can safely ignore, and the renewal-price trap that catches almost every beginner.",
+    steps:[
+      ["Start with shared or managed WordPress hosting","For a new blog, portfolio or small business site, shared hosting is plenty. VPS and cloud servers are for later — when traffic (a good problem) forces the upgrade."],
+      ["Judge by the renewal price, not the intro price","A $2.99/mo plan that renews at $11.99/mo is really an $11.99 plan with a discount. Compare renewal prices and total term cost before you commit."],
+      ["Insist on these five basics","Free SSL certificate, automatic backups, a free or cheap domain for year one, servers near your audience, and 24/7 live-chat support. Everything else is a bonus."],
+      ["Keep your domain separate from your host","Registering your domain at a registrar like Namecheap keeps your options open — moving hosts later becomes a 10-minute job instead of a hostage negotiation."],
+      ["Pick the plan length deliberately","Long terms (24–48 months) give the best intro prices. If you're confident the site will live that long, take the discount; if you're experimenting, pay a little more for 12 months."],
+      ["My default recommendation","Hostinger for the hosting itself, Namecheap for the domain. It's the combination I recommend most often: fast, cheap to start, and easy to leave if you ever outgrow it."]
+    ],
+    products:["hostinger","namecheap"] },
+  { id:"guide-email", title:"Email marketing for beginners: your first list, done right", mins:"7 min read", cat:"Email Marketing",
+    intro:"Social platforms rent you an audience; email gives you one you own. Here's how to start a list from zero — the tool, the lead magnet, the welcome email — without spending anything until it works.",
+    steps:[
+      ["Understand why email beats social for sales","You don't control the algorithm on Facebook or Instagram. An email list is yours: no reach lottery, no ad spend required to talk to your own audience."],
+      ["Pick a tool with a real free plan","Kit's free plan covers up to 10,000 subscribers, which means you can validate your whole idea before paying. Avoid tools whose free tier caps you at a few hundred contacts."],
+      ["Offer one clear lead magnet","A checklist, template or short guide that solves one small problem your readers actually have. 'Join my newsletter' converts poorly; a useful freebie converts."],
+      ["Write the welcome email today","One email: who you are, what they'll get, and your single most useful article or video. Automate it to send immediately — this one email builds more trust than a month of posts."],
+      ["Send weekly, keep it human","Consistency beats volume. One genuinely useful email a week, written like a person, will outperform daily sales blasts — and keep you out of spam folders."],
+      ["Recommend products honestly","When you do promote something, promote what you use, say why, and disclose the affiliate relationship. Trust is the entire business model."]
+    ],
+    products:["kit","mailchimp"] },
+  { id:"guide-first-site", title:"Start a website in a weekend: the low-cost roadmap", mins:"9 min read", cat:"Getting Started",
+    intro:"As a web developer, here's the exact low-cost path I'd hand a friend: domain, hosting, WordPress, a builder, and the three tools that make content easy — in order, with nothing wasted.",
+    steps:[
+      ["Day 1 morning: domain + hosting","Buy the domain at Namecheap, hosting at Hostinger. Connect them (or use Hostinger's free first-year domain if you prefer simple). Total spend: roughly the price of two coffees per month."],
+      ["Day 1 afternoon: install WordPress","One click from your hosting panel. Add the free SSL certificate, set permalinks to 'Post name', and install only essential plugins: security, backups, caching, SEO."],
+      ["Day 2 morning: design with a builder","Use Elementor (free is fine to start) with a lightweight theme. Build three pages only: Home, About, Contact. Perfection is procrastination in disguise."],
+      ["Day 2 afternoon: plan content in Notion","One simple content calendar: topics, keywords, status. Ten planned articles beat fifty vague ideas."],
+      ["Before you publish: set up your safety nets","Google Analytics and Search Console (both free), a contact page, and an affiliate disclosure page if you'll ever recommend products. Future-you says thanks."],
+      ["Then: publish, learn, improve","Your first design will embarrass you in a year — that's the sign it's working. Traffic comes from consistent, helpful content, not from a perfect homepage."]
+    ],
+    products:["namecheap","hostinger","elementor","notion"] }
+];
+
+var ARTICLES = [
+  { id:"art-hosting-2026", title:"How to choose web hosting in 2026: a developer's honest checklist", mins:"7 min read", date:"December 2026", cat:"Web Hosting", img:"assets/hosting.webp",
+    excerpt:"Intro prices lie, 'unlimited' isn't, and the panel matters more than the logo. The seven things I check before recommending any host.",
+    body:[
+      ["h","The headline price is not the price"],
+      ["p","Almost every host advertises an introductory rate that requires a long commitment and renews at two to four times the price. Before anything else, find the renewal price on the pricing page — that is the honest number to compare. A host that renews fairly (Namecheap is the model here) can be cheaper over three years than a host with a flashier first-term deal."],
+      ["h","Speed: look for the stack, not the adjectives"],
+      ["p","'Blazing fast' means nothing. What matters is the technology: LiteSpeed or well-configured NGINX servers, SSD/NVMe storage, a built-in CDN and object caching for WordPress. Hostinger's stack is why it consistently outperforms similarly priced rivals in independent speed tests."],
+      ["h","The panel is your daily experience"],
+      ["p","You'll touch the control panel every week — installing WordPress, creating emails, checking backups. A clean custom panel like hPanel genuinely lowers the beginner learning curve compared with stock cPanel. Screenshots on the host's site tell you most of what you need."],
+      ["h","Backups and SSL are non-negotiable"],
+      ["p","Free SSL is now standard — walk away from any host charging for it. Backups separate the professionals from the pretenders: weekly is a minimum, daily is better, and one-click restore matters more than either. Your future self, staring at a broken site at midnight, will thank present-you."],
+      ["h","Support: chat speed beats phone theatre"],
+      ["p","Most budget hosts have dropped phone support, and honestly, good 24/7 live chat with a searchable help centre resolves issues faster. Test it before buying: ask a pre-sales question and time the reply."],
+      ["h","My current shortlist"],
+      ["p","For most new sites I recommend Hostinger (speed, panel, price) with domains registered at Namecheap (fair renewals, free privacy). Both are reviewed in full on this site, cons included — because the right host is the one whose downsides you can live with."]
+    ],
+    products:["hostinger","namecheap"] },
+  { id:"art-email-list", title:"Why your email list matters more than your follower count", mins:"6 min read", date:"December 2026", cat:"Email Marketing", img:"assets/ai-tools.webp",
+    excerpt:"Followers are rented. Subscribers are owned. Here's the maths — and the free way to start collecting the asset that actually pays.",
+    body:[
+      ["h","The reach problem nobody warns you about"],
+      ["p","Post to 10,000 social followers and the platform may show it to a few hundred. Email 1,000 subscribers and roughly a third will open it. That difference compounds: every piece of content you publish works harder when it lands in an inbox you control."],
+      ["h","An asset, not an audience"],
+      ["p","Accounts get suspended, algorithms change, platforms fade. An email list exports as a file and moves with you between tools. For anyone building income online — affiliate marketing included — it is the only audience that is truly yours."],
+      ["h","Start free, start today"],
+      ["p","Kit's free plan covers up to 10,000 subscribers with landing pages and forms included, which removes every excuse. Create one lead magnet — a checklist or template your readers genuinely want — put the form on your site, and mention it in every piece of content."],
+      ["h","The welcome email does the heavy lifting"],
+      ["p","One automated email, sent the moment someone subscribes, sets expectations and delivers your best content. Write it like a person, not a brand. It's the highest-opened email you will ever send."],
+      ["h","Trust converts better than tactics"],
+      ["p","Recommend products you use, disclose affiliate links plainly, and never mail a list you bought. A small list that trusts you outsells a huge list that doesn't — it's the principle this entire site is built on."]
+    ],
+    products:["kit"] },
+  { id:"art-ai-stack", title:"The small AI tool stack worth starting with", mins:"6 min read", date:"December 2026", cat:"AI Tools", img:"assets/ai-tools.webp",
+    excerpt:"Not 40 tools. Three — for writing, design and organisation — and how they fit into one realistic weekly workflow.",
+    body:[
+      ["h","The problem with '47 AI tools you need' lists"],
+      ["p","Most listicles are affiliate bait: dozens of tools nobody uses daily. Real productivity comes from a small stack you know deeply. This stack has three tools that cover writing, visuals and planning — the whole content workflow."],
+      ["h","Writing: Grammarly"],
+      ["p","A Grammarly pass is the cheapest editor a solo publisher can hire. For writers working in English as a second language, its clarity and tone suggestions catch errors that are easy to miss — and its AI drafting helps unstick a blank page, as long as you rewrite in your own voice."],
+      ["h","Design: Canva"],
+      ["p","Thumbnails, social posts, lead-magnet PDFs: Canva handles all of it. The Pro brand kit keeps every graphic consistent, and the background remover alone justifies the subscription for product-style images."],
+      ["h","Planning: Notion (with AI where it helps)"],
+      ["p","A content calendar, article drafts and review notes all fit naturally in Notion. Its AI add-on is useful for summarising research and restructuring messy notes — the unglamorous tasks that eat an afternoon."],
+      ["h","How the week flows"],
+      ["p","Ideas land in Notion, get drafted with Grammarly watching, get graphics from Canva, and get scheduled. Three tools, zero context-switching chaos. Add a fourth only when a real gap appears — your wallet and your focus will both notice the difference."]
+    ],
+    products:["grammarly","canva","notion"] }
+];
+
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+function stars(r){
+  var full = Math.round(r);
+  var out = "";
+  for (var i=1;i<=5;i++){ out += i<=full ? "★" : "☆"; }
+  return out;
+}
+function productById(id){ for (var i=0;i<PRODUCTS.length;i++){ if (PRODUCTS[i].id===id) return PRODUCTS[i]; } return null; }
+
+function productCard(p, showBadge){
+  return '<article class="card">' +
+    (showBadge && p.best ? '<span class="badge-best">★ Top pick</span>' : '') +
+    '<div class="card-top"><div class="mono ' + p.tone + '">' + p.initials + '</div>' +
+    '<div class="meta"><h3>' + esc(p.name) + '</h3><span class="chip">' + esc(p.cat) + '</span></div></div>' +
+    '<p>' + esc(p.tagline) + '</p>' +
+    '<p><span class="stars">' + stars(p.rating) + '</span> <span class="score">' + p.rating.toFixed(1) + ' / 5</span></p>' +
+    '<p class="price-note">' + esc(p.priceNote) + '</p>' +
+    '<div class="foot"><button class="btn btn-primary btn-sm" data-product="' + p.id + '">Read review</button>' +
+    '<a class="btn btn-ghost btn-sm" href="' + p.url + '" target="_blank" rel="nofollow sponsored noopener">Visit site ↗</a></div>' +
+    '</article>';
+}
+
+function renderHome(){
+  var best = PRODUCTS.filter(function(p){ return p.best; });
+  document.getElementById("best-grid").innerHTML = best.map(function(p){ return productCard(p,true); }).join("");
+  document.getElementById("cat-grid").innerHTML = CATEGORIES.map(function(c){
+    var n = PRODUCTS.filter(function(p){ return p.cat===c.name; }).length;
+    return '<button class="card cat-card" data-cat="' + esc(c.name) + '"><h3>' + esc(c.name) + '</h3><p>' + esc(c.desc) + '</p><span class="count">' + n + (n===1 ? ' review' : ' reviews') + ' →</span></button>';
+  }).join("");
+  var latest = PRODUCTS.slice(0,6);
+  document.getElementById("latest-grid").innerHTML = latest.map(function(p){ return productCard(p,false); }).join("");
+}
+
+var activeCat = "All";
+function renderFilters(){
+  var cats = ["All"].concat(CATEGORIES.map(function(c){ return c.name; }));
+  document.getElementById("cat-filters").innerHTML = cats.map(function(c){
+    return '<button data-filter="' + esc(c) + '"' + (c===activeCat ? ' class="active"' : '') + '>' + esc(c) + '</button>';
+  }).join("");
+}
+function renderReviews(){
+  var q = (document.getElementById("review-search").value || "").toLowerCase();
+  var list = PRODUCTS.filter(function(p){
+    var okCat = activeCat==="All" || p.cat===activeCat;
+    var okQ = !q || (p.name + " " + p.cat + " " + p.tagline).toLowerCase().indexOf(q) !== -1;
+    return okCat && okQ;
+  });
+  document.getElementById("reviews-grid").innerHTML = list.map(function(p){ return productCard(p,true); }).join("");
+  document.getElementById("reviews-empty").style.display = list.length ? "none" : "block";
+}
+
+function renderCompare(){
+  document.getElementById("compare-list").innerHTML = COMPARISONS.map(function(c){
+    var a = productById(c.cols[0]), b = productById(c.cols[1]);
+    var head = '<tr><th></th><th>' + esc(a.name) + '<br><span class="stars">' + stars(a.rating) + '</span> ' + a.rating.toFixed(1) + '</th><th>' + esc(b.name) + '<br><span class="stars">' + stars(b.rating) + '</span> ' + b.rating.toFixed(1) + '</th></tr>';
+    var rows = c.rows.map(function(r, i){
+      var wa = c.win[i]===0, wb = c.win[i]===1;
+      return '<tr><th>' + esc(r[0]) + '</th><td' + (wa ? ' class="win"' : '') + '>' + (wa ? '✓ ' : '') + esc(r[1]) + '</td><td' + (wb ? ' class="win"' : '') + '>' + (wb ? '✓ ' : '') + esc(r[2]) + '</td></tr>';
+    }).join("");
+    var ctas = '<tr><th></th><td><button class="btn btn-primary btn-sm" data-product="' + a.id + '">Read ' + esc(a.name) + ' review</button></td><td><button class="btn btn-primary btn-sm" data-product="' + b.id + '">Read ' + esc(b.name) + ' review</button></td></tr>';
+    return '<div class="cmp-block"><h3>' + esc(c.title) + '</h3><p class="sub">' + esc(c.sub) + '</p>' +
+      '<div class="cmp-scroll"><table class="cmp"><thead>' + head + '</thead><tbody>' + rows + ctas + '</tbody></table></div>' +
+      '<div class="verdict"><h4>' + esc(c.verdictTitle) + '</h4><p>' + esc(c.verdict) + '</p></div></div>';
+  }).join("");
+}
+
+function renderGuides(){
+  document.getElementById("guides-grid").innerHTML = GUIDES.map(function(g){
+    return '<article class="card"><span class="chip amber">' + esc(g.cat) + '</span><h3>' + esc(g.title) + '</h3><p>' + esc(g.intro) + '</p><p class="meta-line">' + g.steps.length + ' steps · ' + esc(g.mins) + '</p><div class="foot"><button class="btn btn-primary btn-sm" data-guide="' + g.id + '">Read guide</button></div></article>';
+  }).join("");
+}
+function guideById(id){ for (var i=0;i<GUIDES.length;i++){ if (GUIDES[i].id===id) return GUIDES[i]; } return null; }
+function openGuide(id){
+  var g = guideById(id); if (!g) return;
+  var steps = g.steps.map(function(s, i){
+    return '<li><div class="n">' + (i+1) + '</div><div><h4>' + esc(s[0]) + '</h4><p>' + esc(s[1]) + '</p></div></li>';
+  }).join("");
+  var rel = g.products.map(function(pid){ return productCard(productById(pid), false); }).join("");
+  document.getElementById("guide-body").innerHTML =
+    '<span class="chip amber">' + esc(g.cat) + '</span>' +
+    '<h2 style="font-size:clamp(1.7rem,4vw,2.4rem);margin:14px 0 10px">' + esc(g.title) + '</h2>' +
+    '<p class="meta-line" style="margin-bottom:16px">' + esc(g.mins) + ' · By Imam Mahdi</p>' +
+    '<div class="prose"><p>' + esc(g.intro) + '</p></div>' +
+    '<ol class="steps" style="margin-top:22px">' + steps + '</ol>' +
+    '<h3 style="font-size:1.35rem;margin:34px 0 16px">Tools mentioned in this guide</h3>' +
+    '<div class="grid c2">' + rel + '</div>';
+  showView("guide");
+}
+
+function renderBlog(){
+  document.getElementById("blog-grid").innerHTML = ARTICLES.map(function(a){
+    return '<article class="card"><span class="chip">' + esc(a.cat) + '</span><h3>' + esc(a.title) + '</h3><p>' + esc(a.excerpt) + '</p><p class="meta-line">' + esc(a.date) + ' · ' + esc(a.mins) + '</p><div class="foot"><button class="btn btn-primary btn-sm" data-article="' + a.id + '">Read article</button></div></article>';
+  }).join("");
+}
+function articleById(id){ for (var i=0;i<ARTICLES.length;i++){ if (ARTICLES[i].id===id) return ARTICLES[i]; } return null; }
+function openArticle(id){
+  var a = articleById(id); if (!a) return;
+  var body = a.body.map(function(b){
+    return b[0]==="h" ? '<h3>' + esc(b[1]) + '</h3>' : '<p>' + esc(b[1]) + '</p>';
+  }).join("");
+  var rel = a.products.map(function(pid){ return productCard(productById(pid), false); }).join("");
+  document.getElementById("article-body").innerHTML =
+    '<span class="chip">' + esc(a.cat) + '</span>' +
+    '<h2 style="font-size:clamp(1.7rem,4vw,2.4rem);margin:14px 0 10px;max-width:820px">' + esc(a.title) + '</h2>' +
+    '<p class="meta-line">' + esc(a.date) + ' · ' + esc(a.mins) + ' · By Imam Mahdi</p>' +
+    '<img class="article-img" src="' + a.img + '" alt="Illustration for: ' + esc(a.title) + '" style="max-width:760px" />' +
+    '<div class="prose">' + body + '</div>' +
+    '<h3 style="font-size:1.35rem;margin:34px 0 16px">Products mentioned</h3>' +
+    '<div class="grid c2" style="max-width:900px">' + rel + '</div>';
+  showView("article");
+}
+
+function openProduct(id){
+  var p = productById(id); if (!p) return;
+  var pros = p.pros.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("");
+  var cons = p.cons.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("");
+  var feats = p.features.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("");
+  var others = PRODUCTS.filter(function(x){ return x.cat===p.cat && x.id!==p.id; });
+  var rel = others.length ? '<h3 style="font-size:1.35rem;margin:34px 0 16px">More in ' + esc(p.cat) + '</h3><div class="grid c2" style="max-width:900px">' + others.map(function(x){ return productCard(x,false); }).join("") + '</div>' : "";
+  document.getElementById("product-body").innerHTML =
+    '<div class="pd-head"><div class="mono ' + p.tone + '">' + p.initials + '</div>' +
+    '<div style="flex:1;min-width:240px"><span class="chip">' + esc(p.cat) + '</span>' +
+    '<h2 style="font-size:clamp(1.8rem,4vw,2.5rem);margin:10px 0 6px">' + esc(p.name) + ' review</h2>' +
+    '<p><span class="stars">' + stars(p.rating) + '</span> <span class="score">' + p.rating.toFixed(1) + ' / 5</span> · Best for: ' + esc(p.bestFor) + '</p></div></div>' +
+    '<div class="prose"><p style="font-size:1.08rem">' + esc(p.tagline) + '</p>' +
+    '<p>' + esc(p.verdict) + '</p>' +
+    '<h3>Pricing</h3><p>' + esc(p.priceNote) + ' Prices change often — confirm on the official site before buying.</p>' +
+    '<h3>Key features</h3><ul>' + feats + '</ul></div>' +
+    '<div class="pc-cols"><div class="pc-box good"><h4>What I like</h4><ul>' + pros + '</ul></div>' +
+    '<div class="pc-box bad"><h4>What could be better</h4><ul>' + cons + '</ul></div></div>' +
+    '<div class="cta-band"><div class="sp"><h3>Try ' + esc(p.name) + '</h3><p>This is an affiliate link — buying through it supports this site at no extra cost to you.</p></div>' +
+    '<a class="btn btn-amber" href="' + p.url + '" target="_blank" rel="nofollow sponsored noopener">Visit ' + esc(p.name) + ' ↗</a></div>' +
+    rel;
+  showView("product");
+}
+
+var VIEWS = ["home","reviews","compare","guides","guide","blog","article","product","contact","disclosure"];
+function showView(name){
+  VIEWS.forEach(function(v){
+    document.getElementById("view-" + v).classList.toggle("on", v===name);
+  });
+  var navName = (name==="product") ? "reviews" : (name==="article") ? "blog" : (name==="guide") ? "guides" : name;
+  var btns = document.querySelectorAll("nav.main button");
+  btns.forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-nav")===navName); });
+  window.scrollTo({ top:0, behavior:"instant" in window ? "instant" : "auto" });
+}
+
+document.addEventListener("click", function(e){
+  var t = e.target.closest("[data-nav],[data-product],[data-guide],[data-article],[data-cat],[data-filter]");
+  if (!t) return;
+  if (t.hasAttribute("data-product")){ openProduct(t.getAttribute("data-product")); return; }
+  if (t.hasAttribute("data-guide")){ openGuide(t.getAttribute("data-guide")); return; }
+  if (t.hasAttribute("data-article")){ openArticle(t.getAttribute("data-article")); return; }
+  if (t.hasAttribute("data-cat")){ activeCat = t.getAttribute("data-cat"); renderFilters(); renderReviews(); showView("reviews"); return; }
+  if (t.hasAttribute("data-filter")){ activeCat = t.getAttribute("data-filter"); renderFilters(); renderReviews(); return; }
+  if (t.hasAttribute("data-nav")){ e.preventDefault(); showView(t.getAttribute("data-nav")); }
+});
+
+document.getElementById("review-search").addEventListener("input", renderReviews);
+document.getElementById("contact-form").addEventListener("submit", function(e){
+  e.preventDefault();
+  var f = e.target;
+  var subject = encodeURIComponent("[MahdiPicks] " + f.topic.value + " — from " + f.name.value);
+  var body = encodeURIComponent(f.message.value + "\n\n— " + f.name.value + " (" + f.email.value + ")");
+  window.location.href = "mailto:imam.mahdidev0@gmail.com?subject=" + subject + "&body=" + body;
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+renderHome(); renderFilters(); renderReviews(); renderCompare(); renderGuides(); renderBlog();
+</script>
+</body>
+</html>
